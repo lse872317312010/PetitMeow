@@ -3,7 +3,7 @@
 # 可在 local.properties 中设置 pi.profile=petitmeow.pi-profile.yaml（或环境变量 PI_PROFILE）
 
 # PI 根目录：包含 interface.json、manifest.json 与 resource/ bundle 子目录
-assets: resource
+assets: resource_dn
 
 # 进包白名单：确保 interface.json、manifest.json、完整许可文件、图标、模板、模型、Pipeline 与默认锚点完整进包
 # overrides/ 不在仓库与白名单内，避免增量更新或重解覆盖用户实机校准数据
@@ -13,7 +13,6 @@ include:
   - LICENSE
   - THIRD_PARTY_NOTICES.md
   - resource/**
-  - resource_1080p/**
 
 # 额外排除项；精简无模型包由 Gradle -PbundleModels=false 或 scripts/build-resource-pack.ps1 -NoModels 控制
 exclude: []
