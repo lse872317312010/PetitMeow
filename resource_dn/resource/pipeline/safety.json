@@ -1,0 +1,82 @@
+{
+  "DragonGuardPaid": {
+    "_note": "红线：识别到付费入口（商城/礼包/月卡/基金/龙币购买）立刻关闭并结束任务",
+    "recognition": "OCR",
+    "expected": [
+      "商城",
+      "特别礼包",
+      "乐园月卡",
+      "权益卡",
+      "基金",
+      "立即购买",
+      "龙券购买"
+    ],
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "target": [
+      1335,
+      1,
+      48,
+      48
+    ],
+    "timeout": 3000,
+    "next": []
+  },
+  "DragonGuardConfirm": {
+    "_note": "付费二次确认弹窗一律点取消（坐标未实测，M1 校准）",
+    "recognition": "OCR",
+    "expected": [
+      "确认购买",
+      "是否花费",
+      "是否使用龙币"
+    ],
+    "roi": [
+      300,
+      200,
+      900,
+      400
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "target": [
+      480,
+      470,
+      120,
+      48
+    ],
+    "timeout": 3000,
+    "next": []
+  },
+  "DragonGuardDragonCoin": {
+    "_note": "任何要花龙币的确认（含补签、购买）一律取消",
+    "recognition": "OCR",
+    "expected": [
+      "龙币",
+      "消耗",
+      "确认购买",
+      "是否花费"
+    ],
+    "roi": [
+      200,
+      200,
+      1200,
+      400
+    ],
+    "threshold": 0.6,
+    "action": "Click",
+    "target": [
+      700,
+      476,
+      120,
+      48
+    ],
+    "timeout": 3000,
+    "next": []
+  }
+}
