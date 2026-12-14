@@ -1,0 +1,136 @@
+{
+  "DragonStartApp": {
+    "recognition": "DirectHit",
+    "action": "StartApp",
+    "package": "com.shengqugames.wod.bilibili",
+    "timeout": 300000,
+    "next": [
+      "DragonCloseAnnouncement"
+    ]
+  },
+  "DragonCloseAnnouncement": {
+    "_note": "登录后常驻的开服公告，X 在右上角",
+    "recognition": "OCR",
+    "expected": [
+      "公告",
+      "开服公告"
+    ],
+    "roi": [
+      0,
+      0,
+      1560,
+      120
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "target": [
+      1099,
+      62,
+      48,
+      48
+    ],
+    "timeout": 10000,
+    "next": [
+      "DragonLogin"
+    ],
+    "on_error": [
+      "DragonLogin"
+    ]
+  },
+  "DragonLogin": {
+    "_note": "有存档时只需点「登录」，不需要账号密码",
+    "recognition": "OCR",
+    "expected": [
+      "登录",
+      "凯德拉关卡"
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "target": [
+      756,
+      534,
+      48,
+      48
+    ],
+    "timeout": 15000,
+    "next": [
+      "DragonSelectCharacter"
+    ],
+    "on_error": [
+      "DragonWaitMainHud"
+    ]
+  },
+  "DragonSelectCharacter": {
+    "recognition": "OCR",
+    "expected": [
+      "选择角色",
+      "进入游戏"
+    ],
+    "threshold": 0.7,
+    "action": "DoNothing",
+    "timeout": 20000,
+    "next": [
+      "DragonEnterGame"
+    ],
+    "on_error": [
+      "DragonWaitMainHud"
+    ]
+  },
+  "DragonEnterGame": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      764,
+      635,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonWaitMainHud"
+    ]
+  },
+  "DragonWaitMainHud": {
+    "_note": "主界面判据：右上角有菜单按钮、左上角有血条区域",
+    "recognition": "OCR",
+    "expected": [
+      "菜单",
+      "神圣天堂"
+    ],
+    "threshold": 0.6,
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "action": "DoNothing",
+    "timeout": 90000,
+    "next": [
+      "DragonOpenWelfare"
+    ],
+    "on_error": [
+      "DragonReconnect"
+    ]
+  },
+  "DragonReconnect": {
+    "_note": "断线弹窗「无法与服务器建立连接，请重新登录」→ 确定后回到登录流程",
+    "recognition": "OCR",
+    "expected": [
+      "请重新登录"
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "target": [
+      914,
+      479,
+      48,
+      48
+    ],
+    "timeout": 3000,
+    "next": [
+      "DragonCloseAnnouncement"
+    ],
+    "on_error": []
+  }
+}
