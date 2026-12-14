@@ -1,0 +1,371 @@
+{
+  "DragonOpenWelfare": {
+    "_note": "主界面右上角宝箱 = 福利，带红点说明有可领",
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      924,
+      13,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonWelfarePanel"
+    ]
+  },
+  "DragonWelfarePanel": {
+    "recognition": "OCR",
+    "expected": [
+      "福利",
+      "签到活动",
+      "在线奖励",
+      "每日补给"
+    ],
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 8000,
+    "next": [
+      "DragonOpenCheckIn"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonOpenCheckIn": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      181,
+      115,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonCheckInPage"
+    ]
+  },
+  "DragonCheckInPage": {
+    "recognition": "OCR",
+    "expected": [
+      "英雄之路",
+      "签到"
+    ],
+    "roi": [
+      0,
+      0,
+      1560,
+      400
+    ],
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 8000,
+    "next": [
+      "DragonGuardRefill"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonClaimCheckInDay": {
+    "_note": "模板取可领格子右上角的绿色闪光角标，格子位置随日期变化也能找到",
+    "recognition": "TemplateMatch",
+    "template": "ui/claimable_sparkle.png",
+    "threshold": 0.8,
+    "action": "Click",
+    "timeout": 6000,
+    "next": [
+      "DragonClaimRewardDialog"
+    ],
+    "on_error": [
+      "DragonOpenDailySupply"
+    ]
+  },
+  "DragonClaimRewardDialog": {
+    "recognition": "OCR",
+    "expected": [
+      "获得道具"
+    ],
+    "roi": [
+      200,
+      150,
+      1200,
+      400
+    ],
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 6000,
+    "next": [
+      "DragonConfirmReward"
+    ],
+    "on_error": [
+      "DragonOpenDailySupply"
+    ]
+  },
+  "DragonConfirmReward": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      914,
+      479,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonOpenDailySupply"
+    ]
+  },
+  "DragonOpenDailySupply": {
+    "_note": "福利左侧第三个页签：每日补给（坐标未实测，M1 校准）",
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      181,
+      287,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonDailySupplyClaim"
+    ],
+    "on_error": [
+      "DragonOpenMail"
+    ]
+  },
+  "DragonDailySupplyClaim": {
+    "_note": "TODO 模板：每日补给里的领取按钮，没有则跳过",
+    "recognition": "TemplateMatch",
+    "template": "ui/btn_claim_green.png",
+    "threshold": 0.8,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [
+      "DragonOpenMail"
+    ],
+    "on_error": [
+      "DragonOpenMail"
+    ]
+  },
+  "DragonOpenMail": {
+    "_note": "主界面左下角邮箱",
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      519,
+      623,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonMailPanel"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonMailPanel": {
+    "_note": "左侧面板：频道/信息/邮件/社交；先判空态",
+    "recognition": "OCR",
+    "expected": [
+      "邮件",
+      "信息",
+      "社交"
+    ],
+    "roi": [
+      0,
+      0,
+      900,
+      720
+    ],
+    "threshold": 0.6,
+    "action": "DoNothing",
+    "timeout": 10000,
+    "next": [
+      "DragonMailEmpty"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonMailClaim": {
+    "_note": "TODO 模板：邮件面板的「一键领取/领取」；为空时直接跳过",
+    "recognition": "TemplateMatch",
+    "template": "ui/btn_mail_claim.png",
+    "threshold": 0.8,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [
+      "DragonClosePanel"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonOpenActivity": {
+    "_note": "主界面右上角星星 = 活跃度",
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      848,
+      13,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": [
+      "DragonActivityPanel"
+    ]
+  },
+  "DragonActivityPanel": {
+    "recognition": "OCR",
+    "expected": [
+      "活跃",
+      "每日任务",
+      "每周任务"
+    ],
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 8000,
+    "next": [
+      "DragonActivityClaimAll"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonActivityClaimAll": {
+    "_note": "右下角「一键领取」，只领已完成的，不消耗任何货币",
+    "recognition": "OCR",
+    "expected": [
+      "一键领取"
+    ],
+    "roi": [
+      900,
+      560,
+      660,
+      160
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 6000,
+    "next": [
+      "DragonActivityConfirm"
+    ],
+    "on_error": [
+      "DragonClosePanel"
+    ]
+  },
+  "DragonClosePanel": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      1335,
+      1,
+      48,
+      48
+    ],
+    "timeout": 5000,
+    "next": []
+  },
+  "DragonMailEmpty": {
+    "_note": "空态直接关面板，不空点",
+    "recognition": "OCR",
+    "expected": [
+      "当前暂无邮件"
+    ],
+    "roi": [
+      0,
+      0,
+      900,
+      720
+    ],
+    "threshold": 0.6,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": [
+      "DragonClosePanel"
+    ],
+    "on_error": [
+      "DragonMailClaim"
+    ]
+  },
+  "DragonActivityConfirm": {
+    "_note": "一键领取后若有获得道具弹窗则点确认；没有则直接关面板",
+    "recognition": "OCR",
+    "expected": [
+      "获得道具"
+    ],
+    "roi": [
+      200,
+      150,
+      1200,
+      400
+    ],
+    "threshold": 0.6,
+    "action": "DoNothing",
+    "timeout": 4000,
+    "next": [
+      "DragonConfirmReward"
+    ],
+    "on_error": [
+      "DragonBackToMain"
+    ]
+  },
+  "DragonGuardRefill": {
+    "_note": "红点：补签要花龙币，一律不碰",
+    "recognition": "OCR",
+    "expected": [
+      "补签",
+      "龙币"
+    ],
+    "roi": [
+      0,
+      300,
+      1560,
+      420
+    ],
+    "threshold": 0.6,
+    "action": "DoNothing",
+    "timeout": 3000,
+    "next": [
+      "DragonOpenDailySupply"
+    ],
+    "on_error": [
+      "DragonClaimCheckInDay"
+    ]
+  },
+  "DragonBackToMain": {
+    "_note": "完成断言：回到主界面（菜单或小地图可见）",
+    "recognition": "OCR",
+    "expected": [
+      "菜单",
+      "神圣天堂"
+    ],
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "threshold": 0.55,
+    "action": "DoNothing",
+    "timeout": 30000,
+    "next": []
+  }
+}
