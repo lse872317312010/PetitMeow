@@ -52,9 +52,9 @@ display:
 # 应用身份：同时提供完整 applicationId（由二开 build-logic 优先采用）与回落 id
 app:
   # Keep the original PetitMeow applicationId so builds upgrade in place via su pm install
-  applicationId: io.github.huanxin886.petitmeow
-  id: petitmeow
-  label: PetitMeow
+  applicationId: com.dragonnest.helper
+  id: dragonnest
+  label: 龙之谷世界小助手
   icon: resource/resource/icon.png
 
 # Mirror酱（MirrorChyan）分发资源 ID（构建期注入 BuildConfig.MAFW_MIRRORCHYAN_RID）
