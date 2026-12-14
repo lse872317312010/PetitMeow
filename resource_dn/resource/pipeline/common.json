@@ -31,63 +31,10 @@
     ],
     "timeout": 10000,
     "next": [
-      "DragonLogin"
+      "DragonProbeLogin"
     ],
     "on_error": [
-      "DragonLogin"
-    ]
-  },
-  "DragonLogin": {
-    "_note": "有存档时只需点「登录」，不需要账号密码",
-    "recognition": "OCR",
-    "expected": [
-      "登录",
-      "凯德拉关卡"
-    ],
-    "threshold": 0.7,
-    "action": "Click",
-    "target": [
-      756,
-      534,
-      48,
-      48
-    ],
-    "timeout": 15000,
-    "next": [
-      "DragonSelectCharacter"
-    ],
-    "on_error": [
-      "DragonWaitMainHud"
-    ]
-  },
-  "DragonSelectCharacter": {
-    "recognition": "OCR",
-    "expected": [
-      "选择角色",
-      "进入游戏"
-    ],
-    "threshold": 0.7,
-    "action": "DoNothing",
-    "timeout": 20000,
-    "next": [
-      "DragonEnterGame"
-    ],
-    "on_error": [
-      "DragonWaitMainHud"
-    ]
-  },
-  "DragonEnterGame": {
-    "recognition": "DirectHit",
-    "action": "Click",
-    "target": [
-      764,
-      635,
-      48,
-      48
-    ],
-    "timeout": 5000,
-    "next": [
-      "DragonWaitMainHud"
+      "DragonProbeLogin"
     ]
   },
   "DragonWaitMainHud": {
@@ -132,5 +79,84 @@
       "DragonCloseAnnouncement"
     ],
     "on_error": []
+  },
+  "DragonProbeLogin": {
+    "_note": "状态探测1：能看到登录按钮就点",
+    "recognition": "OCR",
+    "expected": [
+      "登录"
+    ],
+    "threshold": 0.6,
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "action": "Click",
+    "target": [
+      756,
+      534,
+      48,
+      48
+    ],
+    "timeout": 6000,
+    "next": [
+      "DragonProbeCharacter"
+    ],
+    "on_error": [
+      "DragonProbeCharacter"
+    ]
+  },
+  "DragonProbeCharacter": {
+    "_note": "状态探测2：选角界面",
+    "recognition": "OCR",
+    "expected": [
+      "进入游戏",
+      "选择角色"
+    ],
+    "threshold": 0.6,
+    "roi": [
+      0,
+      0,
+      1560,
+      720
+    ],
+    "action": "Click",
+    "target": [
+      764,
+      635,
+      48,
+      48
+    ],
+    "timeout": 6000,
+    "next": [
+      "DragonProbeMain"
+    ],
+    "on_error": [
+      "DragonProbeMain"
+    ]
+  },
+  "DragonProbeMain": {
+    "_note": "状态探测3：已在主界面",
+    "recognition": "OCR",
+    "expected": [
+      "菜单"
+    ],
+    "threshold": 0.6,
+    "roi": [
+      1200,
+      100,
+      360,
+      400
+    ],
+    "action": "DoNothing",
+    "timeout": 6000,
+    "next": [
+      "DragonOpenWelfare"
+    ],
+    "on_error": [
+      "DragonReconnect"
+    ]
   }
 }
