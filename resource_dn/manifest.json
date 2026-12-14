@@ -1,0 +1,9 @@
+{
+  "name": "dragonnest-helper",
+  "version": "0.0.1",
+  "description": "骨架版本：pipeline 与任务已声明，image 模板为空，M0 采集后补入。",
+  "templates": [],
+  "models": [],
+  "anchors": 0,
+  "notes": "manifest 的 SHA-256 清单在模板补齐后由 scripts/build-resource-pack 同款校验脚本生成。"
+}
