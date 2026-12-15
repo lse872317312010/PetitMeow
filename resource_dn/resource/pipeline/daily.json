@@ -1,18 +1,14 @@
 {
   "DragonOpenWelfare": {
     "_note": "主界面右上角宝箱 = 福利，带红点说明有可领",
-    "recognition": "DirectHit",
+    "recognition": "TemplateMatch",
     "action": "Click",
-    "target": [
-      924,
-      13,
-      48,
-      48
-    ],
     "timeout": 5000,
     "next": [
       "DragonWelfarePanel"
-    ]
+    ],
+    "template": "ui/welfare_chest.png",
+    "threshold": 0.8
   },
   "DragonWelfarePanel": {
     "recognition": "OCR",
@@ -39,18 +35,16 @@
     ]
   },
   "DragonOpenCheckIn": {
-    "recognition": "DirectHit",
+    "recognition": "OCR",
     "action": "Click",
-    "target": [
-      181,
-      115,
-      48,
-      48
-    ],
     "timeout": 5000,
     "next": [
       "DragonCheckInPage"
-    ]
+    ],
+    "expected": [
+      "签到活动"
+    ],
+    "threshold": 0.6
   },
   "DragonCheckInPage": {
     "recognition": "OCR",
@@ -110,36 +104,38 @@
     ]
   },
   "DragonConfirmReward": {
-    "recognition": "DirectHit",
+    "recognition": "OCR",
     "action": "Click",
-    "target": [
-      914,
-      479,
-      48,
-      48
-    ],
     "timeout": 5000,
     "next": [
       "DragonOpenDailySupply"
+    ],
+    "expected": [
+      "确认"
+    ],
+    "threshold": 0.7,
+    "roi": [
+      300,
+      200,
+      900,
+      400
     ]
   },
   "DragonOpenDailySupply": {
     "_note": "福利左侧第三个页签：每日补给（坐标未实测，M1 校准）",
-    "recognition": "DirectHit",
+    "recognition": "OCR",
     "action": "Click",
-    "target": [
-      181,
-      287,
-      48,
-      48
-    ],
     "timeout": 5000,
     "next": [
       "DragonDailySupplyClaim"
     ],
     "on_error": [
       "DragonOpenMail"
-    ]
+    ],
+    "expected": [
+      "每日补给"
+    ],
+    "threshold": 0.6
   },
   "DragonDailySupplyClaim": {
     "_note": "TODO 模板：每日补给里的领取按钮，没有则跳过",
@@ -157,21 +153,17 @@
   },
   "DragonOpenMail": {
     "_note": "主界面左下角邮箱",
-    "recognition": "DirectHit",
+    "recognition": "TemplateMatch",
     "action": "Click",
-    "target": [
-      519,
-      623,
-      48,
-      48
-    ],
     "timeout": 5000,
     "next": [
       "DragonMailPanel"
     ],
     "on_error": [
       "DragonClosePanel"
-    ]
+    ],
+    "template": "ui/mail_icon.png",
+    "threshold": 0.8
   },
   "DragonMailPanel": {
     "_note": "左侧面板：频道/信息/邮件/社交；先判空态",
@@ -213,18 +205,14 @@
   },
   "DragonOpenActivity": {
     "_note": "主界面右上角星星 = 活跃度",
-    "recognition": "DirectHit",
+    "recognition": "TemplateMatch",
     "action": "Click",
-    "target": [
-      848,
-      13,
-      48,
-      48
-    ],
     "timeout": 5000,
     "next": [
       "DragonActivityPanel"
-    ]
+    ],
+    "template": "ui/activity_star.png",
+    "threshold": 0.8
   },
   "DragonActivityPanel": {
     "recognition": "OCR",
@@ -272,16 +260,12 @@
     ]
   },
   "DragonClosePanel": {
-    "recognition": "DirectHit",
+    "recognition": "TemplateMatch",
     "action": "Click",
-    "target": [
-      1335,
-      1,
-      48,
-      48
-    ],
     "timeout": 5000,
-    "next": []
+    "next": [],
+    "template": "ui/panel_close_x.png",
+    "threshold": 0.8
   },
   "DragonMailEmpty": {
     "_note": "空态直接关面板，不空点",
