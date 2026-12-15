@@ -10,32 +10,17 @@
   },
   "DragonCloseAnnouncement": {
     "_note": "登录后常驻的开服公告，X 在右上角",
-    "recognition": "OCR",
-    "expected": [
-      "公告",
-      "开服公告"
-    ],
-    "roi": [
-      0,
-      0,
-      1560,
-      120
-    ],
-    "threshold": 0.7,
+    "recognition": "TemplateMatch",
+    "threshold": 0.8,
     "action": "Click",
-    "target": [
-      1099,
-      62,
-      48,
-      48
-    ],
     "timeout": 10000,
     "next": [
       "DragonProbeLogin"
     ],
     "on_error": [
       "DragonProbeLogin"
-    ]
+    ],
+    "template": "ui/announcement_close_x.png"
   },
   "DragonWaitMainHud": {
     "_note": "主界面判据：右上角有菜单按钮、左上角有血条区域",
@@ -94,12 +79,6 @@
       720
     ],
     "action": "Click",
-    "target": [
-      756,
-      534,
-      48,
-      48
-    ],
     "timeout": 6000,
     "next": [
       "DragonProbeCharacter"
@@ -123,12 +102,6 @@
       720
     ],
     "action": "Click",
-    "target": [
-      764,
-      635,
-      48,
-      48
-    ],
     "timeout": 6000,
     "next": [
       "DragonProbeMain"
