@@ -40,11 +40,11 @@ display:
   foreground: true
   presets:
     - label: 720P
-      width: 1560
+      width: 1280
       height: 720
       dpi: 240
     - label: 1080P
-      width: 2340
+      width: 1920
       height: 1080
       dpi: 280
 
